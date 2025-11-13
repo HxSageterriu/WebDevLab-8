@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab 8: JavaScript Basics — Calculator</title>
+  <style>
+    /* ===== CSS Styling (for better UI) ===== */
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .calculator {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 280px;
+      text-align: center;
+    }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 8px 0;
+      font-size: 18px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      text-align: right;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    button {
+      padding: 15px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      background: #007bff;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    .clear {
+      background: #dc3545;
+    }
+    .clear:hover {
+      background: #a71d2a;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Task 1: Basic HTML Layout ===== -->
+  <div class="calculator">
+    <h2>Simple Calculator</h2>
+
+    <!-- Display for showing user input/output -->
+    <input type="text" id="display" readonly />
+
+    <!-- Calculator Buttons -->
+    <div class="buttons">
+      <button class="btn">7</button>
+      <button class="btn">8</button>
+      <button class="btn">9</button>
+      <button class="btn">/</button>
+
+      <button class="btn">4</button>
+      <button class="btn">5</button>
+      <button class="btn">6</button>
+      <button class="btn">*</button>
+
+      <button class="btn">1</button>
+      <button class="btn">2</button>
+      <button class="btn">3</button>
+      <button class="btn">-</button>
+
+      <button class="btn">0</button>
+      <button class="btn">.</button>
+      <button id="equals">=</button>
+      <button class="btn">+</button>
+
+      <button class="clear" id="clear">C</button>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================
+       Lab 8: JavaScript Basics — Variables, Functions, Events
+       ===================================================== */
+
+    // ===== Task 2: Variables =====
+    const display = document.getElementById('display'); // Access display input
+    const buttons = document.querySelectorAll('.btn'); // Select all number/operator buttons
+    const equals = document.getElementById('equals');  // Equals button
+    const clear = document.getElementById('clear');    // Clear button
+
+    // ===== Task 3: Functions for Calculator Logic =====
+    function appendValue(value) {
+      display.value += value; // Add clicked value to display
+      console.log("Value added:", value); // Log each click
+    }
+
+    function calculateResult() {
+      try {
+        display.value = eval(display.value); // Evaluate string as math expression
+        console.log("Result:", display.value);
+      } catch (error) {
+        alert("Invalid Input!");
+        console.error("Error in calculation:", error);
+      }
+    }
+
+    function clearDisplay() {
+      display.value = ""; // Reset display
+      console.log("Display cleared");
+    }
+
+    // ===== Task 4: Event Handling =====
+    buttons.forEach(button => {
+      button.addEventListener('click', () => {
+        appendValue(button.textContent);
+      });
+    });
+
+    equals.addEventListener('click', calculateResult);
+    clear.addEventListener('click', clearDisplay);
+
+    // ===== Task 5: Debugging (Console Logs & Breakpoints) =====
+    console.log("Calculator ready! Use console to monitor actions.");
+  </script>
+</body>
+</html>
